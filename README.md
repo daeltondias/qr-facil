@@ -8,12 +8,27 @@ Gerador e leitor de QR Code em Flutter, para Android, iOS e web.
 
 ## Rodar
 
+### Web no localhost
+
+É preciso ter o [Flutter](https://docs.flutter.dev/get-started/install) (versão 3.50.4) no PATH
+e o Google Chrome. Na pasta do projeto:
+
 ```bash
 flutter pub get
-.\dev
+flutter run -d chrome --web-port 8080
 ```
 
-`.\dev` (Windows) abre a versão web em http://localhost:8080. No VS Code, `F5` faz o mesmo.
+O Chrome abre sozinho em http://localhost:8080. A primeira compilação demora um pouco.
+
+- No terminal, `r` faz hot reload, `R` reinicia o app e `q` encerra.
+- Para usar o Edge, troque `-d chrome` por `-d edge`. Para abrir o endereço você mesmo, use `-d web-server`.
+- O `-d chrome` usa um perfil temporário, então o histórico pode sumir entre execuções.
+  Para testar o histórico, use `-d web-server`, sempre na mesma porta.
+- A câmera funciona em `localhost` depois de permitida no navegador.
+  Pelo IP da máquina (sem HTTPS), o navegador a bloqueia.
+- No VS Code, `F5` usa a mesma porta.
+
+### Análise e testes
 
 ```bash
 flutter analyze
