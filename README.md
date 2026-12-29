@@ -6,6 +6,16 @@ Gerador e leitor de QR Code em Flutter, para Android, iOS e web.
 - Lê pela câmera (e de uma imagem, no Android e no iOS)
 - Histórico e favoritos salvos somente no dispositivo
 
+## Telas
+
+<p align="center">
+  <img src="docs/screenshots/criar.png" alt="Criar QR Code" title="Criar QR Code" width="19%">
+  <img src="docs/screenshots/wifi.png" alt="Formulário de Wi-Fi" title="Formulário de Wi-Fi" width="19%">
+  <img src="docs/screenshots/resultado.png" alt="QR Code gerado" title="QR Code gerado" width="19%">
+  <img src="docs/screenshots/historico.png" alt="Histórico" title="Histórico" width="19%">
+  <img src="docs/screenshots/ajustes.png" alt="Ajustes" title="Ajustes" width="19%">
+</p>
+
 ## Rodar
 
 ### Web no localhost
