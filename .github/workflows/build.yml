@@ -102,3 +102,53 @@ jobs:
           name: qr-facil-ios-unsigned
           if-no-files-found: error
           path: build/ipa/qr-facil-unsigned.ipa
+
+  release:
+    name: Publicar release
+    needs: [android, ios]
+    # Depois de todo build da main ou de uma tag v*. Pull requests não publicam.
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Publicar
+        run: |
+          set -euo pipefail
+
+          extra=()
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            tag="$GITHUB_REF_NAME"
+            title="QR Fácil ${tag#v}"
+          else
+            git fetch --tags --force
+            # Commit com tag de versão: quem publica é a execução da tag.
+            if [[ -n "$(git tag --points-at "$GITHUB_SHA" --list 'v*' | grep -v -- '-build\.' || true)" ]]; then
+              echo "O commit já tem tag de versão; nada a publicar aqui."
+              exit 0
+            fi
+            version="$(sed -n 's/^version: *\([^+]*\).*/\1/p' pubspec.yaml)"
+            tag="v${version}-build.${GITHUB_RUN_NUMBER}"
+            title="QR Fácil ${version} (build ${GITHUB_RUN_NUMBER})"
+            extra+=(--prerelease)
+          fi
+
+          gh run download "$GITHUB_RUN_ID" --dir artifacts
+          mkdir dist
+          cp "$(find artifacts -name '*.apk')" "dist/qr-facil-${tag}.apk"
+          cp "$(find artifacts -name '*.aab')" "dist/qr-facil-${tag}.aab"
+          cp "$(find artifacts -name '*.ipa')" "dist/qr-facil-${tag}-ios-unsigned.ipa"
+
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/* --clobber
+          else
+            gh release create "$tag" dist/* --title "$title" --target "$GITHUB_SHA" \
+              --generate-notes "${extra[@]}"
+          fi

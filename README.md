@@ -76,6 +76,21 @@ tags `v*` e manualmente. Os arquivos ficam em **Actions → execução → Artif
 | `qr-facil-android` | `app-release.apk` (instalação direta) e `app-release.aab` (Play Store) |
 | `qr-facil-ios-unsigned` | `qr-facil-unsigned.ipa` |
 
+### Releases
+
+Depois que os builds de Android e iOS passam, o workflow publica uma
+[release](https://github.com/daeltondias/qr-facil/releases) com o APK, o AAB e o IPA:
+
+- **Tag `v*`:** release oficial da versão.
+- **Push na `main`:** pré-release `v<versão>-build.<número>`, com a versão do `pubspec.yaml`.
+
+Para lançar uma versão, atualize `version` no `pubspec.yaml`, faça o commit e envie junto com a tag:
+
+```bash
+git tag -a v1.1.0 -m "QR Fácil 1.1.0"
+git push --atomic origin main v1.1.0
+```
+
 ### Assinatura Android
 
 Sem secrets, o build usa a chave de debug: serve para testar, **não** para a Play Store.
