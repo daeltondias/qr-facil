@@ -48,6 +48,21 @@ android {
         }
     }
 
+    // `flutter run` compila o Flutter só para a arquitetura do aparelho, mas os plugins trazem
+    // todas. No MEmu, as bibliotecas ARM deles fazem o app ser instalado como ARM, sem a
+    // libflutter.so. Com uma única arquitetura de destino, deixa as outras fora do APK.
+    val targetAbi = when (findProperty("target-platform")) {
+        "android-arm" -> "armeabi-v7a"
+        "android-arm64" -> "arm64-v8a"
+        "android-x64" -> "x86_64"
+        else -> null
+    }
+    if (targetAbi != null) {
+        packaging.jniLibs.excludes += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            .filter { it != targetAbi }
+            .map { "lib/$it/**" }
+    }
+
     buildTypes {
         release {
             // Sem key.properties, usa a chave de debug (serve apenas para testes).

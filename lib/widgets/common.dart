@@ -22,8 +22,8 @@ class PageFrame extends StatelessWidget {
 
     return Material(
       color: AppColors.navy,
+      // Nas telas sem o menu, o azul também preenche atrás da barra do Android.
       child: SafeArea(
-        bottom: false,
         child: Column(
           children: [
             SizedBox(

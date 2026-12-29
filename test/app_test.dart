@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_facil/app.dart';
@@ -43,6 +44,33 @@ void main() {
 
     expect(find.byType(ResultScreen), findsOneWidget);
     expect(store.entries.single.content, 'https://exemplo.com');
+  });
+
+  testWidgets('a barra de status usa texto claro em todas as telas', (
+    tester,
+  ) async {
+    final store = await AppStore.open();
+    await tester.pumpWidget(
+      QrFacilApp(store: store, theme: buildTheme(useGoogleFonts: false)),
+    );
+    await tester.pumpAndSettle();
+
+    void expectLightStatusBar() {
+      expect(
+        SystemChrome.latestStyle?.statusBarIconBrightness,
+        Brightness.light,
+      );
+      expect(SystemChrome.latestStyle?.statusBarBrightness, Brightness.dark);
+      expect(
+        SystemChrome.latestStyle?.systemNavigationBarColor,
+        Colors.transparent,
+      );
+    }
+
+    expectLightStatusBar();
+    await tester.tap(find.text('Link'));
+    await tester.pumpAndSettle();
+    expectLightStatusBar();
   });
 
   testWidgets('a imagem exportada é um PNG', (tester) async {

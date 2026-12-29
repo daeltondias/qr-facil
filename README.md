@@ -28,6 +28,37 @@ O Chrome abre sozinho em http://localhost:8080. A primeira compilação demora u
   Pelo IP da máquina (sem HTTPS), o navegador a bloqueia.
 - No VS Code, `F5` usa a mesma porta.
 
+### Android no emulador MEmu Play
+
+Há duas formas de testar. A primeira não exige instalar o Android SDK.
+
+**Instalar o APK do GitHub Actions**
+
+1. Envie suas mudanças para a `main` e espere o build terminar.
+2. Em **Actions → execução → Artifacts**, baixe `qr-facil-android` e extraia o zip.
+3. Arraste o `app-release.apk` para a janela do MEmu.
+
+Sem os secrets de [assinatura](#assinatura-android), uma versão nova pode ser recusada sobre a
+anterior. Desinstale o app antes (isso apaga o histórico).
+
+**Rodar direto do código, com hot reload**
+
+1. Instale o [Android Studio](https://developer.android.com/studio) e, em
+   **SDK Manager → SDK Tools**, marque **Android SDK Command-line Tools**.
+2. Aceite as licenças: `flutter doctor --android-licenses`.
+3. Com o MEmu aberto, na pasta do projeto:
+
+```bash
+adb connect 127.0.0.1:21503
+flutter run
+```
+
+A porta `21503` é a padrão da primeira instância do MEmu. Se `flutter run` perguntar o
+dispositivo, escolha o emulador. No terminal, `r` faz hot reload e `q` encerra.
+
+A leitura pela câmera depende de o emulador conseguir usar a webcam do PC. Se não funcionar, use o
+botão **Ler de uma imagem** e valide a câmera em um celular.
+
 ### Análise e testes
 
 ```bash
